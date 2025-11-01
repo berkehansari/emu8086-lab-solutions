@@ -1,0 +1,33 @@
+ORG 100h
+
+
+MOV cx, 6
+MOV SI, 2600h
+
+
+MOV AL, 0
+MOV BL, 1
+MOV [SI], AL
+ADD SI, 1
+MOV [SI], BL
+ADD SI, 1
+
+lp:
+ADD AL, BL
+MOV [SI], AL
+
+MOV AH, BL
+MOV BL, AL
+MOV AL, AH
+
+ADD SI, 1
+LOOP lp
+ret
+
+
+
+
+
+
+
+; [SOURCE]: C:\Users\berks\Downloads\Lab1-BerkehanSari-39184754652-1-1.asm
