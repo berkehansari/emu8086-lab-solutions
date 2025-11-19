@@ -1,0 +1,89 @@
+org 100h
+
+MOV cx, 13d
+MOV DI, 2000h
+CLD
+
+LEA SI, a1
+REP MOVSB
+
+MOV cx, 6d
+MOV DI, 2010h
+CLD
+
+LEA SI, a2
+REP MOVSB
+
+MOV cx, 5d
+MOV DI, 2020h
+CLD
+
+LEA SI, a3
+REP MOVSB
+
+
+
+
+MOV cx, 13d
+MOV SI, 200Ch
+MOV DI, 3000h
+lp1:
+STD
+LODSB
+MOV [DI], AL
+INC DI
+LOOP lp1
+
+MOV cx, 6d
+MOV SI, 2015h
+MOV DI, 3010h
+lp2:
+STD
+LODSB
+MOV [DI], AL
+INC DI
+LOOP lp2
+
+MOV cx, 5d
+MOV SI, 2024h
+MOV DI, 3020h
+lp3:
+STD
+LODSB
+MOV [DI], AL
+INC DI
+LOOP lp3
+
+
+
+MOV SI, 3000h
+MOV DI, 2000h
+MOV cx, 13d
+CLD
+REP MOVSB
+
+MOV SI, 3010h
+MOV DI, 2010h
+MOV cx, 6d
+CLD
+REP MOVSB
+
+MOV SI, 3020h
+MOV DI, 2020h
+MOV cx, 5d
+CLD
+REP MOVSB
+
+
+ret
+
+a1 DB 'Berkehan Sari'
+a2 DB '178 CM'
+a3 DB '80 KG'
+
+
+
+
+
+
+; [SOURCE]: C:\Users\berks\Downloads\LAB3-BERKEHANSARI-39184754652 (1).asm
