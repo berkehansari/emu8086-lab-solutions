@@ -1,0 +1,61 @@
+org 100h
+
+MOV SI, 3000h
+MOV AX, 0005h
+MOV [SI], AX
+
+MOV SI, 3002h
+MOV AX, 0FFF6h
+MOV [SI], AX
+
+MOV SI, 3010h
+MOV AX, 0FFF9h
+MOV [SI], AX
+
+MOV SI, 3012h
+MOV AX, 0002h
+MOV [SI], AX
+
+
+
+
+MOV AX, [3000h]
+MOV BX, [3010h]
+IMUL BX
+MOV SI, AX
+
+MOV AX, [3002h]
+MOV BX, [3012h]
+IMUL BX
+
+ADD AX, SI
+MOV [3030h], AX
+
+
+
+
+MOV SI, 3060h
+OR AX, AX
+
+JZ ZERO
+JS NEGATIVE
+JNS POSITIVE
+ZERO:
+MOV [SI], 0000h
+ret
+NEGATIVE:
+MOV [SI], 0FFFFh
+ret
+POSITIVE:
+MOV [SI[, 0001h
+ret
+
+
+
+
+
+
+
+
+
+; [SOURCE]: C:\Users\berks\Downloads\LAB4-39184754652-BerkehanSari.asm
