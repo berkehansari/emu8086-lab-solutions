@@ -1,0 +1,37 @@
+org 100h
+
+MOV cx, 21
+MOV SI, 3000h
+
+MOV BX, 0h
+
+
+lp1:
+MOV AL, b[BX]
+MOV [SI], AL
+MOV AH, 00h
+MOV DI, AX
+PUSH DI
+INC SI
+INC BX
+LOOP lp1
+
+MOV cx, 21
+MOV SI, 3020h
+
+lp2:
+POP DI
+MOV [SI], DI
+INC SI
+LOOP lp2
+
+ret
+
+b DB 'BIM303-MICROCOMPUTERS'
+
+
+
+
+
+
+; [SOURCE]: C:\Users\berks\Downloads\LAB2-BERKEHANSARI-39184754652 (1).asm
