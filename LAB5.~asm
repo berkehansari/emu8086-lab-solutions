@@ -1,0 +1,59 @@
+org 100h
+
+CALL Mirror
+CALL Copy
+CALL Print
+
+Mirror PROC
+MOV BX, 1
+L1:
+LEA SI, a1
+LEA DI, a1
+ADD DI, 9
+MOV CX, 8
+L2:
+MOV AL, [SI]
+MOV DL, [DI]
+MOV [SI], DL
+MOV [DI], AL
+INC SI
+INC DI
+LOOP L2
+DEC BX
+JNZ L1
+RET
+Mirror ENDP
+
+Copy PROC
+LEA SI, a1
+MOV DI, 2000H
+MOV CX, 17
+CLD
+REP MOVSB
+RET
+Copy ENDP
+
+Print PROC
+MOV SI, 2000h
+MOV CX, 17
+PL1:
+MOV AL, [SI]
+MOV AH, 0EH
+INT 10H
+INC SI
+LOOP PL1
+RET
+Print   ENDP
+
+
+ret
+
+a1 DB 'C','O','M','P','U','T','E','R','|','1','2','3','4','5','6','7','8'
+
+
+
+
+
+
+
+; [SOURCE]: C:\Users\berks\Downloads\LAB5-39184754652-BerkehanSari.asm
