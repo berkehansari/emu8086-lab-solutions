@@ -1,0 +1,329 @@
+#make_COM#
+
+ORG 100h
+
+BASLA:
+MOV [kazanma], 0
+MOV [beraberlik], 0
+MOV [kaybetme], 0
+MOV [tur_sayisi], 0
+
+CALL LCD_TEMIZLE
+CALL LCD_GUNCELLE
+
+OYUN_DONGUSU:
+CMP [tur_sayisi], 10
+JE OYUN_BITIS
+
+LEA DX, soru_metni
+MOV AH, 09h
+INT 21h
+
+GIRIS_AL:
+MOV AH, 07h
+INT 21h
+
+CMP AL, 'r'
+JE SECIM_TAS
+CMP AL, 'p'
+JE SECIM_KAGIT
+CMP AL, 's'
+JE SECIM_MAKAS
+
+LEA DX, hata_metni
+MOV AH, 09h
+INT 21h
+
+LEA DX, uyari_metni
+MOV AH, 09h
+INT 21h
+JMP GIRIS_AL
+
+SECIM_TAS:
+MOV [kul_secim], 0
+JMP EKRANA_YAZ
+SECIM_KAGIT:
+MOV [kul_secim], 1
+JMP EKRANA_YAZ
+SECIM_MAKAS:
+MOV [kul_secim], 2
+
+EKRANA_YAZ:
+LEA DX, sen_dedin
+MOV AH, 09h
+INT 21h
+
+CMP [kul_secim], 0
+JE YAZ_TAS
+CMP [kul_secim], 1
+JE YAZ_KAGIT
+JMP YAZ_MAKAS
+
+YAZ_TAS:
+LEA DX, metin_tas
+JMP YAZDIRMA_ISLEMI
+YAZ_KAGIT:
+LEA DX, metin_kagit
+JMP YAZDIRMA_ISLEMI
+YAZ_MAKAS:
+LEA DX, metin_makas
+
+YAZDIRMA_ISLEMI:
+MOV AH, 09h
+INT 21h
+
+LEA DX, bilgisayar_dedi
+MOV AH, 09h
+INT 21h
+
+MOV AH, 2Ch
+INT 21h
+MOV AX, 0
+MOV AL, DL
+MOV CL, 3
+DIV CL
+MOV [bil_secim], AH
+
+CMP AH, 0
+JE BILGISAYAR_TAS
+CMP AH, 1
+JE BILGISAYAR_KAGIT
+JMP BILGISAYAR_MAKAS
+
+BILGISAYAR_TAS:
+LEA DX, metin_tas_nokta
+MOV AH, 09h
+INT 21h
+JMP KONTROL_ET
+BILGISAYAR_KAGIT:
+LEA DX, metin_kagit_nokta
+MOV AH, 09h
+INT 21h
+JMP KONTROL_ET
+BILGISAYAR_MAKAS:
+LEA DX, metin_makas_nokta
+MOV AH, 09h
+INT 21h
+
+KONTROL_ET:
+CALL SEGMENT_GUNCELLE
+
+MOV AL, [kul_secim]
+MOV AH, [bil_secim]
+
+CMP AL, AH
+JE DURUM_BERABERE
+
+CMP AL, 0
+JNE KAGIT_MI
+CMP AH, 2
+JE DURUM_KAZAN
+JMP DURUM_KAYBET
+
+KAGIT_MI:
+CMP AL, 1
+JNE MAKAS_MI
+CMP AH, 0
+JE DURUM_KAZAN
+JMP DURUM_KAYBET
+
+MAKAS_MI:
+CMP AH, 1
+JE DURUM_KAZAN
+JMP DURUM_KAYBET
+
+DURUM_KAZAN:
+INC [kazanma]
+LEA DX, sonuc_kazan
+MOV AH, 09h
+INT 21h
+JMP SONRAKI_TUR
+
+DURUM_KAYBET:
+INC [kaybetme]
+LEA DX, sonuc_kaybet
+MOV AH, 09h
+INT 21h
+JMP SONRAKI_TUR
+
+DURUM_BERABERE:
+INC [beraberlik]
+LEA DX, sonuc_berabere
+MOV AH, 09h
+INT 21h
+
+SONRAKI_TUR:
+INC [tur_sayisi]
+CALL LCD_GUNCELLE
+JMP OYUN_DONGUSU
+
+OYUN_BITIS:
+RET
+
+LCD_TEMIZLE:
+MOV DX, 2040h
+MOV CX, 48
+TEMIZLE_DONGU:
+MOV AL, ' '
+OUT DX, AL
+INC DX
+LOOP TEMIZLE_DONGU
+RET
+
+SEGMENT_GUNCELLE:
+MOV DX, 2030h
+
+MOV AL, [kul_secim]
+CMP AL, 0
+JE K_0
+CMP AL, 1
+JE K_1
+MOV AL, 01011011b
+JMP GONDER_K
+K_0:
+MOV AL, 00111111b
+JMP GONDER_K
+K_1:
+MOV AL, 00000110b
+GONDER_K:
+OUT DX, AL
+
+INC DX
+MOV AL, 01000000b
+OUT DX, AL
+
+INC DX
+MOV AL, [bil_secim]
+CMP AL, 0
+JE B_0
+CMP AL, 1
+JE B_1
+MOV AL, 01011011b
+JMP GONDER_B
+B_0:
+MOV AL, 00111111b
+JMP GONDER_B
+B_1:
+MOV AL, 00000110b
+GONDER_B:
+OUT DX, AL
+RET
+
+LCD_GUNCELLE:
+MOV DX, 2040h
+
+MOV AL, 'W'
+OUT DX, AL
+INC DX
+MOV AL, ':'
+OUT DX, AL
+INC DX
+
+MOV AL, [kazanma]
+ADD AL, '0'
+OUT DX, AL
+INC DX
+
+MOV AL, ' '
+OUT DX, AL
+INC DX
+MOV AL, ' '
+OUT DX, AL
+INC DX
+
+MOV AL, 'D'
+OUT DX, AL
+INC DX
+MOV AL, ':'
+OUT DX, AL
+INC DX
+
+MOV AL, [beraberlik]
+ADD AL, '0'
+OUT DX, AL
+INC DX
+
+MOV AL, ' '
+OUT DX, AL
+INC DX
+MOV AL, ' '
+OUT DX, AL
+INC DX
+
+MOV AL, 'L'
+OUT DX, AL
+INC DX
+MOV AL, ':'
+OUT DX, AL
+INC DX
+
+MOV AL, [kaybetme]
+ADD AL, '0'
+OUT DX, AL
+
+MOV DX, 2050h
+
+MOV AL, 'R'
+OUT DX, AL
+INC DX
+MOV AL, ':'
+OUT DX, AL
+INC DX
+
+MOV AL, [tur_sayisi]
+CMP AL, 10
+JE TUR_ON
+
+ADD AL, '0'
+OUT DX, AL
+INC DX
+
+MOV AL, ' '
+OUT DX, AL
+INC DX
+JMP TUR_SONU
+
+TUR_ON:
+MOV AL, '1'
+OUT DX, AL
+INC DX
+MOV AL, '0'
+OUT DX, AL
+INC DX
+
+TUR_SONU:
+MOV AL, '/'
+OUT DX, AL
+INC DX
+MOV AL, '1'
+OUT DX, AL
+INC DX
+MOV AL, '0'
+OUT DX, AL
+RET
+
+kazanma           db 0
+beraberlik        db 0
+kaybetme          db 0
+tur_sayisi        db 0
+kul_secim         db 0
+bil_secim         db 0
+
+soru_metni        db 13, 10, 'Rock, Paper, Scissors? (r/p/s): $'
+hata_metni        db 13, 10, 'Invalid key!$'
+uyari_metni       db 13, 10, 'Use r/p/s only.$'
+sen_dedin         db 13, 10, 'You say $'
+bilgisayar_dedi   db ' and CPU say $'
+metin_tas         db 'Rock$'
+metin_kagit       db 'Paper$'
+metin_makas       db 'Scissors$'
+metin_tas_nokta   db 'Rock. $'
+metin_kagit_nokta db 'Paper. $'
+metin_makas_nokta db 'Scissors. $'
+sonuc_kazan       db 'You WIN!$'
+sonuc_kaybet      db 'You LOSE!$'
+sonuc_berabere    db "It's a DRAW!$"
+
+
+
+; [SOURCE]: C:\Users\berks\Downloads\LAB7-39184754652-BerkehanSari.asm
