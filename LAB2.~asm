@@ -20,9 +20,9 @@ MOV cx, 21
 MOV SI, 3020h
 
 lp2:
-POP DI
-MOV [SI], DI
-INC SI
+POP DX             
+MOV [SI], DL       
+INC SI             
 LOOP lp2
 
 ret
