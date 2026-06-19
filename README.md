@@ -34,20 +34,20 @@ This repository hosts low-level architectural solutions engineered for the **BIM
 
 ### 🎮 LAB 7: Hardware-Mapped Rock, Paper, Scissors Game
 
-[cite_start]A complete CLI game written entirely in x86 Assembly language[cite: 20]. It features:
+A complete CLI game written entirely in x86 Assembly language. It features:
 
-- [cite_start]Interactive player choice processing (`r`/`p`/`s`)[cite: 20].
-- [cite_start]Error handling mechanisms for invalid user keystrokes[cite: 20].
-- [cite_start]Pseudo-random dynamic CPU selection modeling by reading the system clock via `INT 21h / AH=2Ch`[cite: 20].
-- [cite_start]Hardware peripheral integration, passing real-time state scores directly onto external 7-Segment displays (Port `2030h`) and LCD matrices (Ports `2040h`/`2050h`)[cite: 21, 22].
+- Interactive player choice processing (`r`/`p`/`s`).
+- Error handling mechanisms for invalid user keystrokes.
+- Pseudo-random dynamic CPU selection modeling by reading the system clock via `INT 21h / AH=2Ch`.
+- Hardware peripheral integration, passing real-time state scores directly onto external 7-Segment displays (Port `2030h`) and LCD matrices (Ports `2040h`/`2050h`).
 
 ### 🗂️ LAB 6: Lexical Filter Stream & Terminal Parsing
 
-[cite_start]An advanced dynamic character processing sequence that captures real-time keystrokes asynchronously using `INT 21h / AH=07h`[cite: 28]. [cite_start]Evaluates inputs on-the-fly, gracefully terminating application execution (`RET`) if the buffer reads the escape keyword sequence `close`[cite: 28]. [cite_start]Otherwise, outputs an ordered comma-separated string stream[cite: 28, 29].
+An advanced dynamic character processing sequence that captures real-time keystrokes asynchronously using `INT 21h / AH=07h`. Evaluates inputs on-the-fly, gracefully terminating application execution (`RET`) if the buffer reads the escape keyword sequence `close`. Otherwise, outputs an ordered comma-separated string stream.
 
 ### 🧮 LAB 4: Signed Multiplication & Flag Analysis
 
-[cite_start]Focuses on multiplication tracking of signed immediate parameters using the `IMUL` instruction[cite: 12]. [cite_start]Conditional branching flags (`JZ`, `JS`, `JNS`) are processed to dynamically generate status report configurations (`0000h` / `0FFFFh` / `0001h`) inside targeted memory regions[cite: 12].
+Focuses on multiplication tracking of signed immediate parameters using the `IMUL` instruction. Conditional branching flags (`JZ`, `JS`, `JNS`) are processed to dynamically generate status report configurations (`0000h` / `0FFFFh` / `0001h`) inside targeted memory regions.
 
 ---
 
