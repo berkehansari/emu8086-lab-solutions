@@ -47,7 +47,7 @@ NEGATIVE:
 MOV [SI], 0FFFFh
 ret
 POSITIVE:
-MOV [SI[, 0001h
+MOV [SI], 00001h  
 ret
 
 
