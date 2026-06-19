@@ -309,7 +309,7 @@ tur_sayisi        db 0
 kul_secim         db 0
 bil_secim         db 0
 
-soru_metni        db 13, 10, 'Rock, Paper, Scissors? (r/p/s): $'
+soru_metni        db 13, 10, 'Rock, Paper, Scissors?', 13, 10, '(r/p/s): $'
 hata_metni        db 13, 10, 'Invalid key!$'
 uyari_metni       db 13, 10, 'Use r/p/s only.$'
 sen_dedin         db 13, 10, 'You say $'
